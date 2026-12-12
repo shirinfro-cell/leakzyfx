@@ -3,133 +3,382 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Free Account</title>
+    <title>Unlock Content</title>
     <style>
+        /* Light Theme Variables */
         :root {
-            --bg-page: #2e3b44; --bg-card: #ffffff; --bg-step: #f8fafc;
-            --border-color: #e2e8f0; --border-warning: #fbd38d; --bg-warning: #fffaf0;
-            --text-main: #1e293b; --text-muted: #64748b; --accent-red: #ef4444;
-            --accent-red-hover: #dc2626; --accent-green-bg: #ecfdf5; --accent-brown: #b45309;
+            --bg-page: #2e3b44;
+            --bg-card: #ffffff;
+            --bg-step: #f8fafc;
+            --border-color: #e2e8f0;
+            --border-warning: #fbd38d;
+            --bg-warning: #fffaf0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-red: #ef4444;
+            --accent-red-hover: #dc2626;
+            --accent-green-bg: #ecfdf5;
+            --accent-brown: #b45309;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Base Layout - Light and tight */
         html, body {
-            width: 100%; margin: 0; padding: 0; background-color: var(--bg-page);
-            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 60px);
-            font-family: system-ui, -apple-system, sans-serif; color: var(--text-main);
-            line-height: 1.5; display: flex; justify-content: center;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            line-height: 1.4;
+            display: flex;
+            justify-content: center;
         }
+
+        /* The White Card - Much less padding on mobile */
         .container {
-            width: 100%; max-width: 680px; background-color: var(--bg-card);
-            padding: 30px 20px; border-radius: 0; box-shadow: none; margin: 0;
+            width: 100%;
+            max-width: 650px;
+            background-color: var(--bg-card);
+            padding: 20px 16px; /* Reduced from 30px */
+            margin: 0;
         }
-        .header { text-align: center; margin-bottom: 24px; }
+
+        /* Header Section - Tighter margins */
+        .header {
+            text-align: center;
+            margin-bottom: 16px; /* Reduced from 24px */
+        }
+
         .badge-top {
-            display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
-            color: var(--accent-brown); background-color: #fef3c7; padding: 6px 16px;
-            border-radius: 20px; margin-bottom: 16px; text-transform: uppercase;
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-brown);
+            background-color: #fef3c7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
         }
-        h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; color: #0f172a; }
-        .text-red { color: var(--accent-red); }
-        .subtitle { font-size: 15px; color: var(--text-muted); max-width: 540px; margin: 0 auto 20px auto; }
-        .subtitle strong { color: var(--text-main); }
+
+        h1 {
+            font-size: 22px; /* Smaller */
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .text-red {
+            color: var(--accent-red);
+        }
+
+        .subtitle {
+            font-size: 13px; /* Smaller */
+            color: var(--text-muted);
+            margin: 0 auto 12px auto;
+        }
+
+        .subtitle strong {
+            color: var(--text-main);
+        }
+
+        /* Pill Badge - Compact */
         .pill-badge {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background-color: var(--accent-green-bg); color: #047857; border: 1px solid #a7f3d0;
-            padding: 10px 16px; border-radius: 30px; font-size: 13px; font-weight: 600;
-            margin-bottom: 24px; line-height: 1.4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--accent-green-bg);
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px; /* Smaller */
+            font-weight: 600;
+            margin-bottom: 16px;
         }
-        .steps-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+        /* Steps List - Tighter gaps */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* Reduced from 12px */
+            margin-bottom: 12px;
+        }
+
         .step-item {
-            display: flex; flex-direction: row; gap: 12px; background-color: var(--bg-step);
-            border: 1px solid var(--border-color); padding: 16px; border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            background-color: var(--bg-step);
+            border: 1px solid var(--border-color);
+            padding: 12px; /* Reduced from 16px */
+            border-radius: 6px;
         }
+
+        /* Smaller Icons */
         .icon-box {
-            flex-shrink: 0; width: 40px; height: 40px; background-color: #ffffff;
-            border: 1px solid var(--border-color); border-radius: 8px; display: flex;
-            justify-content: center; align-items: center; color: var(--accent-brown);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-brown);
         }
-        .icon-box svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .step-content { flex-grow: 1; min-width: 0; }
-        .step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-        .step-label { font-size: 10px; color: var(--accent-brown); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; white-space: nowrap; }
-        .age-badge { background-color: #e0f2fe; color: #0369a1; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 12px; margin-left: 4px; }
-        .step-desc { font-size: 14px; color: var(--text-muted); }
-        .step-desc strong { color: var(--text-main); }
+
+        .icon-box svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .step-content {
+            flex-grow: 1;
+            min-width: 0; 
+        }
+
+        .step-title {
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: #0f172a;
+        }
+
+        .step-label {
+            font-size: 9px;
+            color: var(--accent-brown);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .age-badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 10px;
+        }
+
+        .step-desc {
+            font-size: 12px; /* Smaller */
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+        
+        .step-desc strong {
+            color: var(--text-main);
+        }
+
+        /* Warning Box - Compact */
         .warning-box {
-            display: flex; flex-direction: row; gap: 12px; background-color: var(--bg-warning);
-            border: 1px solid var(--border-warning); padding: 16px; border-radius: 8px; margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            background-color: var(--bg-warning);
+            border: 1px solid var(--border-warning);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
         }
-        .warning-box .icon-box { background-color: #ffffff; border-color: var(--border-warning); color: #d97706; box-shadow: none; }
-        .warning-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: #92400e; }
-        .warning-desc { font-size: 14px; color: #b45309; }
-        .warning-desc strong { color: #78350f; }
+
+        .warning-box .icon-box {
+            background-color: transparent;
+            border: none;
+            color: #d97706;
+            width: 24px;
+            height: 24px;
+        }
+
+        .warning-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: #92400e;
+        }
+
+        .warning-desc {
+            font-size: 12px;
+            color: #b45309;
+            line-height: 1.3;
+        }
+        
+        .warning-desc strong {
+            color: #78350f;
+        }
+
+        /* CTA Button - Pushed up and prominent */
         .btn-primary {
-            display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%;
-            background-color: var(--accent-red); color: white; text-decoration: none; font-size: 16px;
-            font-weight: 700; padding: 16px; border-radius: 8px; border: none; cursor: pointer;
-            margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            background-color: var(--accent-red);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 12px;
         }
-        .btn-primary:hover { background-color: var(--accent-red-hover); }
-        .btn-primary svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-        .footer-note { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
-        .footer-note strong { color: var(--text-main); }
-        .disclaimer { text-align: center; font-size: 12px; color: #94a3b8; line-height: 1.5; }
+
+        .btn-primary svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        /* Footer Text - Smaller to save space */
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 10px;
+            color: #94a3b8;
+            line-height: 1.3;
+        }
+
+        /* Desktop adjustments (Looks normal on PC) */
         @media (min-width: 601px) {
             body { padding: 40px 20px; align-items: flex-start; }
-            .container { border-radius: 8px; padding: 40px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); margin: 0 auto; }
-            h1 { font-size: 32px; }
-            .step-item, .warning-box { padding: 20px; }
-            .btn-primary { font-size: 17px; padding: 18px; }
+            .container { border-radius: 8px; padding: 40px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+            h1 { font-size: 30px; }
+            .step-item, .warning-box { padding: 20px; gap: 16px; }
+            .icon-box { width: 44px; height: 44px; }
+            .icon-box svg { width: 22px; height: 22px; }
+            .btn-primary { font-size: 17px; padding: 18px; margin-top: 10px; }
             .step-title { font-size: 16px; }
-            .step-desc, .warning-desc { font-size: 15px; }
+            .step-desc, .warning-desc { font-size: 14px; }
+            .pill-badge { font-size: 13px; padding: 8px 16px; }
+            .footer-note { font-size: 13px; margin-top: 20px; }
         }
     </style>
 </head>
 <body>
+
     <div class="container">
+        
+        <!-- Header -->
         <div class="header">
             <div class="badge-top">+ One Last Step</div>
             <h1>Create your free account<br>to <span class="text-red">unlock all content</span></h1>
-            <p class="subtitle">Complete <strong>one free registration</strong> and verify it once — then <strong>every model's content on CreatorHub is open to you</strong>. Follow these steps exactly so your verification counts.</p>
+            <p class="subtitle">
+                Complete <strong>one free registration</strong> to unlock <strong>every model's content on CreatorHub</strong>.
+            </p>
+            
             <div class="pill-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Verify once · Access all other models' content too
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Verify once · Access everything
             </div>
         </div>
+
+        <!-- Steps -->
         <div class="steps-container">
+            
+            <!-- Step 1 -->
             <div class="step-item">
-                <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
                 <div class="step-content">
-                    <div class="step-title"><span class="step-label">Step 1</span> Submit your email</div>
-                    <div class="step-desc">Enter a <strong>real email address</strong> that you can open. A fake or temporary email will not verify.</div>
+                    <div class="step-title">
+                        <span class="step-label">Step 1</span> Submit your email
+                    </div>
+                    <div class="step-desc">
+                        Enter a <strong>real email address</strong>. A fake or temporary email will not verify.
+                    </div>
                 </div>
             </div>
+
+            <!-- Step 2 -->
             <div class="step-item">
-                <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
                 <div class="step-content">
-                    <div class="step-title"><span class="step-label">Step 2</span> Submit Age <span class="age-badge">35+</span></div>
-                    <div class="step-desc"><strong>Submit age must be 35+</strong>. Registrations under 35 will not verify.</div>
+                    <div class="step-title">
+                        <span class="step-label">Step 2</span> Submit Age
+                        <span class="age-badge">35+</span>
+                    </div>
+                    <div class="step-desc">
+                        <strong>Submit age must be 35+</strong>. Registrations under 35 will not verify.
+                    </div>
                 </div>
             </div>
+
+            <!-- Step 3 -->
             <div class="step-item">
-                <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
                 <div class="step-content">
-                    <div class="step-title"><span class="step-label">Step 3</span> Confirm your email</div>
-                    <div class="step-desc">Open your inbox and click the <strong>confirmation link</strong> sent to your email. Check spam/promotions if you don't see it. Your account is not verified until you confirm.</div>
+                    <div class="step-title">
+                        <span class="step-label">Step 3</span> Confirm your email
+                    </div>
+                    <div class="step-desc">
+                        Click the <strong>confirmation link</strong> sent to your email. Check spam if you don't see it.
+                    </div>
                 </div>
             </div>
+
         </div>
+
+        <!-- Warning -->
         <div class="warning-box">
-            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
             <div class="step-content">
-                <div class="warning-title">Warning: Do not use VPN or proxy</div>
-                <div class="warning-desc">Turn off any <strong>VPN or proxy</strong> before you register. Registrations made through a VPN/proxy are rejected and <strong>will not unlock</strong> the content.</div>
+                <div class="warning-title">Do not use VPN or proxy</div>
+                <div class="warning-desc">
+                    Turn off any <strong>VPN or proxy</strong>. Registrations made through them will not unlock content.
+                </div>
             </div>
         </div>
-        <button class="btn-primary">Continue to free registration <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-        <p class="footer-note">After you finish registering and confirm your email, go back to CreatorHub and press <strong>"I've completed it — verify & unlock all"</strong> to open every collection.</p>
-        <p class="disclaimer">The registration is free — no payment required. The registration page collects your email to create your account; CreatorHub does not collect your password. Content unlocks only after your registration is verified.</p>
+
+        <!-- Call to Action -->
+        <button class="btn-primary">
+            Continue to free registration 
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <!-- Footer Text -->
+        <p class="footer-note">
+            After confirming your email, go back to CreatorHub and press <strong>"I've completed it — verify & unlock all"</strong>.
+        </p>
+
+        <p class="disclaimer">
+            Registration is free. CreatorHub does not collect your password. Content unlocks only after verification.
+        </p>
+
     </div>
+
 </body>
 </html>
