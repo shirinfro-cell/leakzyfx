@@ -45,14 +45,14 @@
             width: 100%;
             max-width: 650px;
             background-color: var(--bg-card);
-            padding: 20px 16px; /* Reduced from 30px */
+            padding: 20px 16px;
             margin: 0;
         }
 
         /* Header Section - Tighter margins */
         .header {
             text-align: center;
-            margin-bottom: 16px; /* Reduced from 24px */
+            margin-bottom: 16px;
         }
 
         .badge-top {
@@ -68,7 +68,7 @@
         }
 
         h1 {
-            font-size: 22px; /* Smaller */
+            font-size: 22px;
             font-weight: 700;
             line-height: 1.2;
             margin-bottom: 8px;
@@ -80,7 +80,7 @@
         }
 
         .subtitle {
-            font-size: 13px; /* Smaller */
+            font-size: 13px;
             color: var(--text-muted);
             margin: 0 auto 12px auto;
         }
@@ -100,7 +100,7 @@
             border: 1px solid #a7f3d0;
             padding: 6px 12px;
             border-radius: 20px;
-            font-size: 11px; /* Smaller */
+            font-size: 11px;
             font-weight: 600;
             margin-bottom: 16px;
         }
@@ -109,7 +109,7 @@
         .steps-container {
             display: flex;
             flex-direction: column;
-            gap: 8px; /* Reduced from 12px */
+            gap: 8px;
             margin-bottom: 12px;
         }
 
@@ -118,7 +118,7 @@
             gap: 10px;
             background-color: var(--bg-step);
             border: 1px solid var(--border-color);
-            padding: 12px; /* Reduced from 16px */
+            padding: 12px;
             border-radius: 6px;
         }
 
@@ -179,7 +179,7 @@
         }
 
         .step-desc {
-            font-size: 12px; /* Smaller */
+            font-size: 12px;
             color: var(--text-muted);
             line-height: 1.3;
         }
@@ -233,6 +233,7 @@
             width: 100%;
             background-color: var(--accent-red);
             color: white;
+            text-decoration: none; /* Remove underline for link */
             font-size: 15px;
             font-weight: 700;
             padding: 14px;
@@ -240,6 +241,12 @@
             border: none;
             cursor: pointer;
             margin-bottom: 12px;
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-red-hover);
         }
 
         .btn-primary svg {
@@ -336,14 +343,14 @@
             <!-- Step 3 -->
             <div class="step-item">
                 <div class="icon-box">
-                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
                 </div>
                 <div class="step-content">
                     <div class="step-title">
-                        <span class="step-label">Step 3</span> Confirm your email
+                        <span class="step-label">Step 3</span> Create Account
                     </div>
                     <div class="step-desc">
-                        Click the <strong>confirmation link</strong> sent to your email. Check spam if you don't see it.
+                        Finish the registration to <strong>create the account</strong>. Then go to your <strong>Profile</strong> and make sure the account is successfully created.
                     </div>
                 </div>
             </div>
@@ -363,15 +370,15 @@
             </div>
         </div>
 
-        <!-- Call to Action -->
-        <button class="btn-primary">
+        <!-- Call to Action (Now a Link) -->
+        <a href="https://spotvane.online/a/qxqP4UOkDDuoZE5?ml_sub1=newera" class="btn-primary" target="_blank" rel="noopener noreferrer">
             Continue to free registration 
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
+        </a>
 
         <!-- Footer Text -->
         <p class="footer-note">
-            After confirming your email, go back to CreatorHub and press <strong>"I've completed it — verify & unlock all"</strong>.
+            After finishing, go back to CreatorHub and press <strong>"I've completed it — verify & unlock all"</strong>.
         </p>
 
         <p class="disclaimer">
